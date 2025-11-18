@@ -1,0 +1,87 @@
+# ============================================================
+#  Hajj Health Guardian – Smart Health Monitoring Prototype
+#  Version: 1.0
+#  Description:
+#     AI-based system that monitors pilgrims' health in real-time
+#     using wearable sensor data (simulated in this prototype).
+# ============================================================
+
+import random
+import time
+
+# ------------------------------------------------------------
+# 1) Wearable Sensor Data Simulation
+# ------------------------------------------------------------
+def get_wearable_data():
+    return {
+        "temperature": round(random.uniform(36.0, 40.5), 2),
+        "heart_rate": random.randint(60, 150),
+        "blood_pressure": {
+            "systolic": random.randint(100, 150),
+            "diastolic": random.randint(60, 95)
+        },
+        "movement": random.choice(["walking", "resting", "crowded", "running"])
+    }
+
+# ------------------------------------------------------------
+# 2) AI Logic: Risk Assessment Engine
+# ------------------------------------------------------------
+def analyze_health(data):
+    temp = data["temperature"]
+    hr = data["heart_rate"]
+    sys_bp = data["blood_pressure"]["systolic"]
+    movement = data["movement"]
+
+    risk = "Low"
+    alert = "Stable condition. Continue safely."
+
+    if temp > 39 or hr > 140 or movement == "crowded":
+        risk = "High"
+        alert = "⚠️ High risk! Find shade, drink water, and seek medical help."
+
+    elif temp > 38 or hr > 120 or sys_bp > 140:
+        risk = "Medium"
+        alert = "Moderate risk. Take a break and hydrate."
+
+    return {
+        "risk_level": risk,
+        "alert_message": alert
+    }
+
+# ------------------------------------------------------------
+# 3) Smart Map Recommendations
+# ------------------------------------------------------------
+def nearest_services():
+    return {
+        "clinic": "Nearest Clinic: 300m",
+        "water_point": "Nearest Water Station: 120m",
+        "shade": "Nearest Shade Area: 80m",
+        "emergency_team": "Emergency Team: 200m"
+    }
+
+# ------------------------------------------------------------
+# 4) Main Execution Loop
+# ------------------------------------------------------------
+def run_system():
+    print("\n🚀 Hajj Health Guardian – Real-Time Monitoring\n")
+
+    for i in range(3):  
+        print(f"--- Reading #{i+1} ------------------------------")
+
+        data = get_wearable_data()
+        assessment = analyze_health(data)
+        services = nearest_services()
+
+        print("📡 Sensor Data:", data)
+        print("🔍 Risk Level:", assessment["risk_level"])
+        print("📢 Alert:", assessment["alert_message"])
+        print("🗺 Nearby Services:", services)
+
+        print("-----------------------------------------------\n")
+        time.sleep(1)
+
+# ------------------------------------------------------------
+# Run
+# ------------------------------------------------------------
+if __name__ == "__main__":
+    run_system()
